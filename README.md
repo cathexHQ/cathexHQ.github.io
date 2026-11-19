@@ -1,2 +1,2 @@
-# cathexHQ.github.io
+# cathex.github.io
 CATHEX Meme Trading Terminal
