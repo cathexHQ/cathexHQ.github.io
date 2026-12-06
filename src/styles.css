@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #080909;
+  --color-panel: #101010;
+  --color-panel-2: #171717;
+  --color-line: #262626;
+  --color-fg: #f5f5f5;
+  --color-muted: #a3a3a3;
+  --color-faint: #6b6b6b;
+  --color-buy: #3ddc97;
+  --color-sell: #ff5b6e;
+  --color-cyan: #3eecff;
+  --color-ink: #04140c;
+  --font-sans: "Inter", "Inter Variable", sans-serif;
+  --font-mono: "Inter", "Inter Variable", sans-serif;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 0.95rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: -0.011em;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-buy);
+    outline-offset: 1px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-buy) 35%, transparent);
+  }
+}
+
+.num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+button,
+[role="button"],
+nav a {
+  font-weight: 500;
+}
+
+.scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
