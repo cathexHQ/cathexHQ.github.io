@@ -20,15 +20,17 @@ for the honest, up-to-date status of every module — the dev home page
 renders the same list. As of this commit:
 
 - **Scaffolded (real code, with passing tests):** Core network config
-  (`blockchain`), EIP-6963/EIP-1193 wallet discovery (`wallet`), a
-  couple of design-system primitives (`design-system`), the dev shell
-  page (`shell`).
-- **Not started:** everything else — auth, token discovery, trading,
-  DEX integrations, portfolio, social, squads, profiles, notifications,
-  launchpad, database services, admin/monitoring. Each has a folder
-  under `src/modules/` with a README describing its responsibility and
-  the specific V1 security findings it needs to fix, but no
-  implementation yet.
+  (`blockchain`), EIP-6963/EIP-1193 wallet discovery + connect flow —
+  request accounts, ensure Core chain, MetaMask/OKX/Coinbase shortcuts
+  plus any other EVM wallet (`wallet`), Core-only token validation
+  (`token-discovery` — no live data source wired up yet, see its
+  README), a couple of design-system primitives (`design-system`), the
+  dev shell page (`shell`).
+- **Not started:** auth, trading engine, DEX integrations, portfolio,
+  social, squads, profiles, notifications, launchpad, database
+  services, admin/monitoring. Each has a folder under `src/modules/`
+  with a README describing its responsibility and the specific V1
+  security findings it needs to fix, but no implementation yet.
 
 Nothing here should be read as a working feature until its module
 status says "Berfungsi" / "working" and has tests to back that up.

@@ -22,14 +22,18 @@ export const MODULES: ModuleEntry[] = [
   {
     name: 'Wallet management',
     state: 'scaffolded',
-    note: 'EIP-6963 + legacy window.ethereum discovery only — no connect/sign flow yet.',
+    note: 'EIP-6963 discovery + connect flow (accounts + ensure-Core-chain) implemented and tested. MetaMask/OKX/Coinbase shortcuts, any EVM wallet works. Still missing: session persistence, chainChanged/accountsChanged live handling, disconnect.',
   },
   {
     name: 'Blockchain services',
     state: 'scaffolded',
     note: 'Centralized Core network config (chain id validation) only — no RPC client wired up yet.',
   },
-  { name: 'Token discovery', state: 'not-started', note: 'Core-only whitelist/validation not built yet.' },
+  {
+    name: 'Token discovery',
+    state: 'scaffolded',
+    note: 'Core-only validation implemented and tested. Live meme-coin data source still undecided — see module README for the real candidates found.',
+  },
   { name: 'Trading engine', state: 'not-started', note: 'No route-building or quote comparison yet.' },
   {
     name: 'DEX integrations',
