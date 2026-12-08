@@ -1,10 +1,13 @@
 # squads
 
-**Status: belum dimulai (not started).**
+**Status: scaffolded — layout only, demo data.**
 
 Squad creation, discovery, membership requests, leader approval. New feature — did not exist in CATHEX V1.
 
-This module is an intentional placeholder: a named boundary in the
-architecture, with no implementation yet. Per project rules, nothing
-here should be wired into the UI as if it were a working feature until
-it actually is one, with tests to back that claim.
+`src/modules/shell/pages/SquadsPage.tsx` renders a demo squad list,
+clearly labeled with a `DemoNotice` banner. No backend, no real squads
+or members yet.
+
+This module is still mostly an intentional placeholder. Per project
+rules, nothing here should be wired into the UI as if it were a working
+feature until it actually is one, with tests to back that claim.

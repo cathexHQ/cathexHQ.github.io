@@ -14,26 +14,36 @@ code):
 
 ## Status
 
-This is an early scaffold, not a working app. See
+This is a real, navigable multi-page app shell — not a finished
+product, and NOT yet safe to trade real money on. See
 [`src/modules/shell/ModuleStatus.ts`](src/modules/shell/ModuleStatus.ts)
-for the honest, up-to-date status of every module — the dev home page
-renders the same list. As of this commit:
+for the honest, up-to-date status of every module — the in-app "Status
+Modul" page renders the same list. As of this commit:
 
-- **Scaffolded (real code, with passing tests):** Core network config
-  (`blockchain`), EIP-6963/EIP-1193 wallet discovery + connect flow —
-  request accounts, ensure Core chain, MetaMask/OKX/Coinbase shortcuts
-  plus any other EVM wallet (`wallet`), Core-only token validation
-  (`token-discovery` — no live data source wired up yet, see its
-  README), a couple of design-system primitives (`design-system`), the
-  dev shell page (`shell`).
-- **Not started:** auth, trading engine, DEX integrations, portfolio,
-  social, squads, profiles, notifications, launchpad, database
+- **Working (real code, with passing tests, backed by live data where
+  applicable):** app shell navigation (`shell` — hash router across 9
+  pages + status page), Core network config + live native CORE balance
+  via the connected wallet (`blockchain`), Portfolio page (native
+  balance only).
+- **Scaffolded (real code, tested, but incomplete or demo-labeled):**
+  wallet connect (`wallet`), Core-only token validation
+  (`token-discovery` — no live listing source wired up, Discover page
+  shows an honest empty state instead of invented tokens), verified
+  ArcherSwap/IceCreamSwap contract addresses (`dex-integrations` — no
+  swap logic yet), the Launchpad token-creation form (UI only, no
+  contract, launch button locked pending audit), Social and Squads
+  pages (demo content, clearly labeled), Profile page (real wallet
+  address, no backend beyond that), Notifications page (honest empty
+  state), design-system primitives.
+- **Not started:** auth, trading engine (quote/routing logic), database
   services, admin/monitoring. Each has a folder under `src/modules/`
   with a README describing its responsibility and the specific V1
-  security findings it needs to fix, but no implementation yet.
+  security findings it needs to fix.
 
-Nothing here should be read as a working feature until its module
-status says "Berfungsi" / "working" and has tests to back that up.
+Nothing here should be read as production-ready, and nothing should be
+read as a working *trading/money* feature until its module status says
+"Berfungsi" / "working" with real trades backing that claim — a page
+existing is not the same as a page being safe to use with real funds.
 
 ## Running it
 
