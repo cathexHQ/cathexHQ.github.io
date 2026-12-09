@@ -119,8 +119,8 @@ export function LaunchpadPage({ wallet }: PageContext) {
   return (
     <div className="space-y-4">
       <Card>
-        <h1 className="text-lg font-semibold text-cathex-text">Launchpad — Buat Token</h1>
-        <p className="mt-1 text-sm text-cathex-muted">
+        <h1 className="text-lg font-semibold text-fg">Launchpad — Buat Token</h1>
+        <p className="mt-1 text-sm text-muted">
           Peluncuran fair-launch berbasis bonding curve di Core Chain. Token lulus (graduasi) ke
           ArcherSwap setelah mencapai kapitalisasi pasar target.
         </p>
@@ -137,9 +137,9 @@ export function LaunchpadPage({ wallet }: PageContext) {
         <div className="space-y-4">
           {/* 01 Identitas */}
           <Card>
-            <h2 className="text-sm font-semibold text-cathex-text">01 · Identitas token</h2>
+            <h2 className="text-sm font-semibold text-fg">01 · Identitas token</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-[96px_1fr]">
-              <label className="flex h-24 w-24 cursor-pointer items-center justify-center rounded-lg border border-dashed border-cathex-muted/40 bg-cathex-bg/40 text-center text-xs text-cathex-muted">
+              <label className="flex h-24 w-24 cursor-pointer items-center justify-center rounded-lg border border-dashed border-muted/40 bg-bg/40 text-center text-xs text-muted">
                 {imagePreviewUrl ? (
                   <img src={imagePreviewUrl} alt="Pratinjau token" className="h-full w-full rounded-lg object-cover" />
                 ) : (
@@ -157,13 +157,13 @@ export function LaunchpadPage({ wallet }: PageContext) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Nama token"
-                  className="w-full rounded-lg bg-cathex-bg/60 px-3 py-2 text-sm text-cathex-text outline-none"
+                  className="w-full rounded-lg bg-bg/60 px-3 py-2 text-sm text-fg outline-none"
                 />
                 <input
                   value={ticker}
                   onChange={(e) => setTicker(e.target.value.toUpperCase().slice(0, 12))}
                   placeholder="Ticker (mis. CTX)"
-                  className="w-full rounded-lg bg-cathex-bg/60 px-3 py-2 text-sm text-cathex-text outline-none"
+                  className="w-full rounded-lg bg-bg/60 px-3 py-2 text-sm text-fg outline-none"
                 />
               </div>
             </div>
@@ -173,38 +173,38 @@ export function LaunchpadPage({ wallet }: PageContext) {
                 onChange={(e) => setDescription(e.target.value.slice(0, 1000))}
                 placeholder="Deskripsi (opsional)"
                 rows={3}
-                className="w-full rounded-lg bg-cathex-bg/60 px-3 py-2 text-sm text-cathex-text outline-none"
+                className="w-full rounded-lg bg-bg/60 px-3 py-2 text-sm text-fg outline-none"
               />
-              <p className="mt-1 text-right text-xs text-cathex-muted">{description.length}/1000</p>
+              <p className="mt-1 text-right text-xs text-muted">{description.length}/1000</p>
             </div>
             <div className="mt-2 grid gap-2 sm:grid-cols-3">
               <input
                 value={website}
                 onChange={(e) => setWebsite(e.target.value)}
                 placeholder="Website (opsional)"
-                className="rounded-lg bg-cathex-bg/60 px-3 py-2 text-xs text-cathex-text outline-none"
+                className="rounded-lg bg-bg/60 px-3 py-2 text-xs text-fg outline-none"
               />
               <input
                 value={twitter}
                 onChange={(e) => setTwitter(e.target.value)}
                 placeholder="X / Twitter (opsional)"
-                className="rounded-lg bg-cathex-bg/60 px-3 py-2 text-xs text-cathex-text outline-none"
+                className="rounded-lg bg-bg/60 px-3 py-2 text-xs text-fg outline-none"
               />
               <input
                 value={telegram}
                 onChange={(e) => setTelegram(e.target.value)}
                 placeholder="Telegram (opsional)"
-                className="rounded-lg bg-cathex-bg/60 px-3 py-2 text-xs text-cathex-text outline-none"
+                className="rounded-lg bg-bg/60 px-3 py-2 text-xs text-fg outline-none"
               />
             </div>
           </Card>
 
           {/* 02 Mekanisme trading & pajak */}
           <Card>
-            <h2 className="text-sm font-semibold text-cathex-text">02 · Mekanisme trading &amp; pajak</h2>
+            <h2 className="text-sm font-semibold text-fg">02 · Mekanisme trading &amp; pajak</h2>
             <div className="mt-3 space-y-3">
               <div>
-                <label className="flex justify-between text-xs text-cathex-muted">
+                <label className="flex justify-between text-xs text-muted">
                   <span>Kapitalisasi pasar awal</span>
                   <span>{initialMarketCap.toLocaleString('id-ID')} CORE</span>
                 </label>
@@ -219,7 +219,7 @@ export function LaunchpadPage({ wallet }: PageContext) {
                 />
               </div>
               <div>
-                <label className="flex justify-between text-xs text-cathex-muted">
+                <label className="flex justify-between text-xs text-muted">
                   <span>Target graduasi otomatis ke ArcherSwap</span>
                   <span>{graduationMarketCap.toLocaleString('id-ID')} CORE</span>
                 </label>
@@ -235,21 +235,21 @@ export function LaunchpadPage({ wallet }: PageContext) {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="flex justify-between text-xs text-cathex-muted">
+                  <label className="flex justify-between text-xs text-muted">
                     <span>Pajak beli</span>
                     <span>{buyTax}%</span>
                   </label>
                   <input type="range" min={0} max={10} step={0.5} value={buyTax} onChange={(e) => setBuyTax(Number(e.target.value))} className="w-full" />
                 </div>
                 <div>
-                  <label className="flex justify-between text-xs text-cathex-muted">
+                  <label className="flex justify-between text-xs text-muted">
                     <span>Pajak jual</span>
                     <span>{sellTax}%</span>
                   </label>
                   <input type="range" min={0} max={10} step={0.5} value={sellTax} onChange={(e) => setSellTax(Number(e.target.value))} className="w-full" />
                 </div>
               </div>
-              <p className="text-xs text-cathex-muted">
+              <p className="text-xs text-muted">
                 Pengaturan pajak terkunci begitu token diluncurkan. Biaya protokol CATHEX terpisah
                 berlaku selama fase pre-market (besarannya akan diumumkan sebelum peluncuran aktif).
               </p>
@@ -258,7 +258,7 @@ export function LaunchpadPage({ wallet }: PageContext) {
 
           {/* Allocation */}
           <Card>
-            <h2 className="text-sm font-semibold text-cathex-text">Distribusi pajak</h2>
+            <h2 className="text-sm font-semibold text-fg">Distribusi pajak</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               {(Object.keys(PRESETS) as Array<Exclude<PresetId, 'custom'>>).map((id) => (
                 <button
@@ -266,13 +266,13 @@ export function LaunchpadPage({ wallet }: PageContext) {
                   type="button"
                   onClick={() => applyPreset(id)}
                   className={`rounded-full px-3 py-1 text-xs ${
-                    preset === id ? 'bg-cathex-accent text-cathex-bg' : 'bg-cathex-bg/60 text-cathex-muted'
+                    preset === id ? 'bg-buy text-ink' : 'bg-bg/60 text-muted'
                   }`}
                 >
                   {PRESETS[id].label}
                 </button>
               ))}
-              <span className={`rounded-full px-3 py-1 text-xs ${preset === 'custom' ? 'bg-cathex-accent text-cathex-bg' : 'bg-cathex-bg/60 text-cathex-muted'}`}>
+              <span className={`rounded-full px-3 py-1 text-xs ${preset === 'custom' ? 'bg-buy text-ink' : 'bg-bg/60 text-muted'}`}>
                 Kustom
               </span>
             </div>
@@ -287,16 +287,16 @@ export function LaunchpadPage({ wallet }: PageContext) {
                 ] as Array<[keyof Allocation, string]>
               ).map(([field, label]) => (
                 <div key={field} className="flex items-center gap-3">
-                  <span className="w-48 shrink-0 text-xs text-cathex-muted">{label}</span>
+                  <span className="w-48 shrink-0 text-xs text-muted">{label}</span>
                   <input
                     type="number"
                     min={0}
                     max={100}
                     value={allocation[field]}
                     onChange={(e) => updateAllocation(field, Number(e.target.value))}
-                    className="w-20 rounded-lg bg-cathex-bg/60 px-2 py-1 text-sm text-cathex-text outline-none"
+                    className="w-20 rounded-lg bg-bg/60 px-2 py-1 text-sm text-fg outline-none"
                   />
-                  <span className="text-xs text-cathex-muted">%</span>
+                  <span className="text-xs text-muted">%</span>
                 </div>
               ))}
             </div>
@@ -307,32 +307,32 @@ export function LaunchpadPage({ wallet }: PageContext) {
 
           {/* 03 Launch settings */}
           <Card>
-            <h2 className="text-sm font-semibold text-cathex-text">03 · Pengaturan peluncuran</h2>
-            <p className="mt-2 text-xs text-cathex-muted">
+            <h2 className="text-sm font-semibold text-fg">03 · Pengaturan peluncuran</h2>
+            <p className="mt-2 text-xs text-muted">
               Total supply {SUPPLY_TOTAL.toLocaleString('id-ID')} token — sekitar{' '}
               {onCurveSupply.toLocaleString('id-ID')} ({((onCurveSupply / SUPPLY_TOTAL) * 100).toFixed(2)}%) di
               bonding curve, sisanya {pooledAtGraduation.toLocaleString('id-ID')} dipasangkan ke pool
               ArcherSwap saat graduasi.
             </p>
             <div className="mt-3">
-              <label className="flex justify-between text-xs text-cathex-muted">
+              <label className="flex justify-between text-xs text-muted">
                 <span>Dev buy (opsional)</span>
                 <span>{devBuyCore} CORE</span>
               </label>
               <input type="range" min={0} max={50} step={1} value={devBuyCore} onChange={(e) => setDevBuyCore(Number(e.target.value))} className="w-full" />
-              <p className="mt-1 text-xs text-cathex-muted">
+              <p className="mt-1 text-xs text-muted">
                 Batas maksimum sebenarnya akan dihitung otomatis dari persentase supply begitu
                 kontrak bonding curve sudah diaudit dan aktif.
               </p>
             </div>
             <div className="mt-3">
-              <label className="text-xs text-cathex-muted">Wallet penerima dana kreator</label>
+              <label className="text-xs text-muted">Wallet penerima dana kreator</label>
               <div className="mt-1 flex gap-2">
                 <input
                   value={payoutWallet}
                   onChange={(e) => setPayoutWallet(e.target.value)}
                   placeholder="0x…"
-                  className="w-full rounded-lg bg-cathex-bg/60 px-3 py-2 text-xs font-mono text-cathex-text outline-none"
+                  className="w-full rounded-lg bg-bg/60 px-3 py-2 text-xs font-mono text-fg outline-none"
                 />
                 {wallet && (
                   <Button variant="secondary" onClick={() => setPayoutWallet(wallet.address)}>
@@ -347,28 +347,28 @@ export function LaunchpadPage({ wallet }: PageContext) {
         {/* Live preview */}
         <div className="space-y-3">
           <Card>
-            <h2 className="text-sm font-semibold text-cathex-text">Pratinjau</h2>
+            <h2 className="text-sm font-semibold text-fg">Pratinjau</h2>
             <div className="mt-3 flex items-center gap-3">
-              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-cathex-bg/60">
+              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-bg/60">
                 {imagePreviewUrl && <img src={imagePreviewUrl} alt="" className="h-full w-full object-cover" />}
               </div>
               <div>
-                <p className="text-sm font-semibold text-cathex-text">{name || 'Nama token'}</p>
-                <p className="text-xs text-cathex-muted">{ticker || 'TICKER'}</p>
+                <p className="text-sm font-semibold text-fg">{name || 'Nama token'}</p>
+                <p className="text-xs text-muted">{ticker || 'TICKER'}</p>
               </div>
             </div>
-            {description && <p className="mt-2 text-xs text-cathex-muted">{description}</p>}
-            <div className="mt-3 inline-block rounded-full bg-cathex-bg/60 px-2 py-1 text-xs text-cathex-accent">
+            {description && <p className="mt-2 text-xs text-muted">{description}</p>}
+            <div className="mt-3 inline-block rounded-full bg-bg/60 px-2 py-1 text-xs text-buy">
               Pre-market · Bonding curve
             </div>
-            <dl className="mt-3 space-y-1 text-xs text-cathex-muted">
+            <dl className="mt-3 space-y-1 text-xs text-muted">
               <div className="flex justify-between"><dt>Market cap awal</dt><dd>{initialMarketCap.toLocaleString('id-ID')} CORE</dd></div>
               <div className="flex justify-between"><dt>Target graduasi</dt><dd>{graduationMarketCap.toLocaleString('id-ID')} CORE</dd></div>
               <div className="flex justify-between"><dt>Pajak beli/jual</dt><dd>{buyTax}% / {sellTax}%</dd></div>
               <div className="flex justify-between"><dt>Jaringan</dt><dd>Core Chain</dd></div>
             </dl>
             {(website || twitter || telegram) && (
-              <div className="mt-3 flex gap-2 text-xs text-cathex-accent">
+              <div className="mt-3 flex gap-2 text-xs text-buy">
                 {website && <span>Website</span>}
                 {twitter && <span>X</span>}
                 {telegram && <span>Telegram</span>}
@@ -377,8 +377,8 @@ export function LaunchpadPage({ wallet }: PageContext) {
           </Card>
 
           <Card>
-            <h2 className="text-sm font-semibold text-cathex-text">Apa yang terjadi saat lulus audit &amp; aktif</h2>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-cathex-muted">
+            <h2 className="text-sm font-semibold text-fg">Apa yang terjadi saat lulus audit &amp; aktif</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-muted">
               <li>Satu transaksi peluncuran di Core Chain.</li>
               <li>Dev buy opsional dieksekusi di transaksi yang sama.</li>
               <li>100% token LP graduasi dibakar (burned), bukan dipegang tim.</li>

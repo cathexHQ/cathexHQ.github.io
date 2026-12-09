@@ -19,7 +19,7 @@ export const MODULES: ModuleEntry[] = [
   {
     name: 'Core application shell',
     state: 'working',
-    note: 'Real multi-page navigation (hash router) across 9 product pages + a status page, tested.',
+    note: 'Layout rebuilt to match CATHEX V1 (checkpoint/v1-source-extracted) at the owner\'s request: same header, same 4-tab IA (Callouts/Coins/Holders/Wallet) plus a 5th Launchpad tab V1 never had, same mobile bottom nav, same color/type tokens. Hash router across home/markets/trade/leaderboard/portfolio/launchpad/settings/support/status, tested. Squads (a V2-only page that never existed in V1) was removed in this pass since it wasn\'t part of V1\'s real feature set. V1 secondary routes not yet ported: /history, /bubble, /pools, /watchlist, /u/$address.',
   },
   { name: 'Design system', state: 'scaffolded', note: 'Tokens + Button + Card only. Brand colors still placeholder.' },
   { name: 'Authentication', state: 'not-started', note: 'Needs domain-bound, server-nonce wallet-signature login (fixes F-02/F-05 from the V1 audit).' },
@@ -45,10 +45,21 @@ export const MODULES: ModuleEntry[] = [
     note: 'ArcherSwap and IceCreamSwap router/factory addresses verified against each DEX\'s own docs and cross-checked via DefiLlama (and, for ArcherSwap, independently corroborated by a third-party Core launchpad whose tokens graduate there). On-chain bytecode has NOT been checked yet — this workspace cannot reach Core RPC directly.',
   },
   { name: 'Portfolio', state: 'working', note: 'Shows real connected-wallet address + live native CORE balance. Token holdings not shown — no verified token-list source yet.' },
-  { name: 'Social feed', state: 'scaffolded', note: 'Page + layout built, demo posts only, clearly labeled. No backend.' },
-  { name: 'Squads', state: 'scaffolded', note: 'New feature — did not exist in V1. Page + layout built, demo data only, clearly labeled. No backend.' },
-  { name: 'User profiles', state: 'scaffolded', note: 'Shows real connected wallet address/chain. No display name, bio, or history — no backend yet.' },
-  { name: 'Notifications', state: 'scaffolded', note: 'Page built, honest empty state. No backend.' },
+  {
+    name: 'Social feed',
+    state: 'scaffolded',
+    note: 'Folded into the Callouts tab (home page), matching V1\'s real layout: tabs Callouts/Following/People/Desk, composer, threaded callouts. Honest empty states, no fabricated posts. No backend — publishing shows a clear "not connected" notice instead of faking a post.',
+  },
+  {
+    name: 'User profiles',
+    state: 'scaffolded',
+    note: 'Folded into the Wallet tab (portfolio page), matching V1\'s combined profile+wallet layout. Shows real connected wallet address/chain and live native CORE balance. 0 followers/following shown honestly as real zero, not fabricated. No display name, bio, or history — no backend yet.',
+  },
+  {
+    name: 'Notifications',
+    state: 'scaffolded',
+    note: 'Folded into the header bell (matching V1, which has no separate notifications page). Honest empty state. No backend.',
+  },
   {
     name: 'Launchpad',
     state: 'scaffolded',

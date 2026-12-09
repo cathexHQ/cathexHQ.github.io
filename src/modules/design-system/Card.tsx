@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { cn } from '../../lib/cn';
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
@@ -6,10 +7,7 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 export function Card({ className = '', children, ...rest }: CardProps) {
   return (
-    <div
-      className={`rounded-2xl bg-cathex-surface p-5 text-cathex-text shadow-sm ${className}`.trim()}
-      {...rest}
-    >
+    <div className={cn('rounded-2xl border border-line bg-panel p-4 text-fg', className)} {...rest}>
       {children}
     </div>
   );

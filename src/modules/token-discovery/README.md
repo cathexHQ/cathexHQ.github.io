@@ -20,11 +20,14 @@ ever rendered, independent of wherever the row came from.
 `types.ts` defines `TokenSource` — the interface a live data source
 will implement — but **no implementation exists yet.**
 
-The Discover page (`src/modules/shell/pages/DiscoverPage.tsx`) shows an
-honest empty state explaining this, rather than a list of invented
-tokens — a fabricated contract address or token name on a trading app
-could genuinely mislead someone into trusting it, so this module does
-not ship fake rows even for layout purposes.
+As of the V1-layout restyle, this lives on the Coins tab
+(`src/modules/shell/pages/MarketsPage.tsx`, matching V1's `/markets`
+route and its Priced/DEX/Most holders/All tabs — previously this was
+called `DiscoverPage.tsx`, renamed to match V1's actual naming). It
+shows an honest empty state explaining this, rather than a list of
+invented tokens — a fabricated contract address or token name on a
+trading app could genuinely mislead someone into trusting it, so this
+module does not ship fake rows even for layout purposes.
 
 ## Why there's no live data source yet
 

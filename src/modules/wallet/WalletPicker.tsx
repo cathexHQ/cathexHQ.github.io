@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Button } from '../design-system/Button';
-import { Card } from '../design-system/Card';
 import { discoverEip6963Providers, getLegacyInjectedProvider, type EIP6963ProviderDetail } from './discovery';
 import { matchRecommendedWallet, RECOMMENDED_WALLETS, type RecommendedWallet } from './recommended';
 import { connectWallet, UserRejectedError, type ConnectedWallet } from './connect';
@@ -20,6 +19,9 @@ type ConnectState = { status: 'idle' } | { status: 'connecting'; id: string } | 
  * never as the only choice. See recommended.ts for why rdns matching
  * here is cosmetic, and connect.ts for the actual connect + chain-check
  * flow (this component never talks to `window.ethereum` directly).
+ *
+ * No Card/border wrapper of its own — it's meant to be embedded inside
+ * a container that already provides one (WalletMenu's dropdown panel).
  */
 export function WalletPicker({ network, onConnected }: WalletPickerProps) {
   const [detected, setDetected] = useState<EIP6963ProviderDetail[]>([]);
@@ -61,20 +63,20 @@ export function WalletPicker({ network, onConnected }: WalletPickerProps) {
   }
 
   return (
-    <Card>
-      <h2 className="mb-1 text-sm font-semibold text-cathex-text">Hubungkan wallet</h2>
-      <p className="mb-4 text-xs text-cathex-muted">
+    <div>
+      <h2 className="mb-1 text-sm font-semibold text-fg">Hubungkan wallet</h2>
+      <p className="mb-3 text-2xs text-faint">
         CATHEX tidak pernah meminta seed phrase atau private key. Semua wallet EVM yang
         kompatibel dengan {network.name} bisa dipakai — tidak dibatasi ke satu wallet saja.
       </p>
 
-      <ul className="space-y-2">
+      <ul className="space-y-1.5">
         {RECOMMENDED_WALLETS.map((w) => {
           const match = matchedByRecommended.get(w.id);
           const connecting = state.status === 'connecting' && state.id === w.id;
           return (
-            <li key={w.id} className="flex items-center justify-between gap-3 rounded-lg bg-cathex-bg/40 px-3 py-2">
-              <span className="text-sm text-cathex-text">{w.displayName}</span>
+            <li key={w.id} className="flex items-center justify-between gap-3 rounded-md bg-bg/60 px-3 py-2">
+              <span className="text-sm text-fg">{w.displayName}</span>
               {match ? (
                 <Button
                   variant="primary"
@@ -97,9 +99,9 @@ export function WalletPicker({ network, onConnected }: WalletPickerProps) {
           return (
             <li
               key={detail.info.rdns}
-              className="flex items-center justify-between gap-3 rounded-lg bg-cathex-bg/40 px-3 py-2"
+              className="flex items-center justify-between gap-3 rounded-md bg-bg/60 px-3 py-2"
             >
-              <span className="text-sm text-cathex-text">{detail.info.name}</span>
+              <span className="text-sm text-fg">{detail.info.name}</span>
               <Button
                 variant="primary"
                 disabled={connecting}
@@ -112,8 +114,8 @@ export function WalletPicker({ network, onConnected }: WalletPickerProps) {
         })}
 
         {legacyProvider && (
-          <li className="flex items-center justify-between gap-3 rounded-lg bg-cathex-bg/40 px-3 py-2">
-            <span className="text-sm text-cathex-text">Wallet terpasang (browser)</span>
+          <li className="flex items-center justify-between gap-3 rounded-md bg-bg/60 px-3 py-2">
+            <span className="text-sm text-fg">Wallet terpasang (browser)</span>
             <Button
               variant="primary"
               disabled={state.status === 'connecting'}
@@ -125,7 +127,7 @@ export function WalletPicker({ network, onConnected }: WalletPickerProps) {
         )}
       </ul>
 
-      {state.status === 'error' && <p className="mt-3 text-xs text-red-400">{state.message}</p>}
-    </Card>
+      {state.status === 'error' && <p className="mt-3 text-2xs text-sell">{state.message}</p>}
+    </div>
   );
 }

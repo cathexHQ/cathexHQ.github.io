@@ -11,18 +11,21 @@
  * that wires these to the real `window`.
  */
 
-export const ROUTES = [
-  'home',
-  'discover',
-  'trade',
-  'portfolio',
-  'social',
-  'squads',
-  'profile',
-  'notifications',
-  'launchpad',
-  'status',
-] as const;
+/**
+ * Route list matches CATHEX V1's real information architecture
+ * (checkpoint/v1-source-extracted, src/routes/) at the owner's request:
+ * 'home' = V1's "/" (Callouts feed), 'markets' = V1's "/markets" (Coins
+ * list), 'trade' = V1's "/trade" (per-coin trading, reached from a coin
+ * row — not its own top-level nav tab, same as V1), 'leaderboard' =
+ * V1's "/leaderboard" (Holders), 'portfolio' = V1's "/portfolio"
+ * (combined wallet + profile page). 'launchpad' is new (V1 has none).
+ * 'settings' / 'support' mirror V1's secondary pages. 'status' is V2's
+ * own honesty page (no V1 equivalent).
+ *
+ * V1 routes not yet ported here: /history, /bubble, /pools, /watchlist,
+ * /u/$address — see shell/README or ModuleStatus for why.
+ */
+export const ROUTES = ['home', 'markets', 'trade', 'leaderboard', 'portfolio', 'launchpad', 'settings', 'support', 'status'] as const;
 
 export type RouteId = (typeof ROUTES)[number];
 

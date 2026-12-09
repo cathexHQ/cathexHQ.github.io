@@ -1,13 +1,17 @@
 # squads
 
-**Status: scaffolded — layout only, demo data.**
+**Status: not started — removed from the UI.**
 
-Squad creation, discovery, membership requests, leader approval. New feature — did not exist in CATHEX V1.
+Squad creation, discovery, membership requests, leader approval. New
+feature — did not exist in CATHEX V1.
 
-`src/modules/shell/pages/SquadsPage.tsx` renders a demo squad list,
-clearly labeled with a `DemoNotice` banner. No backend, no real squads
-or members yet.
-
-This module is still mostly an intentional placeholder. Per project
-rules, nothing here should be wired into the UI as if it were a working
-feature until it actually is one, with tests to back that claim.
+This module previously had a demo page (`SquadsPage.tsx`) with a
+fictional squad list. It was removed in the pass that restyled V2's
+layout to match V1's real information architecture: the owner asked
+for layout/feature parity with V1, which never had a Squads concept,
+and Squads had not been explicitly requested as a feature to build —
+so rather than keep a demo-only page with no corresponding V1 feature
+and no backend plan, it was dropped. Nothing here is wired into the
+UI. If Squads is wanted as a real feature later, it should be
+rebuilt with a real backend plan from the start, not restored as a
+demo page.

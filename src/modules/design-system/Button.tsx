@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { cn } from '../../lib/cn';
 
-type Variant = 'primary' | 'secondary';
+type Variant = 'primary' | 'secondary' | 'ghost';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -8,17 +9,18 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-  'inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium ' +
+  'inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-semibold ' +
   'transition-colors disabled:cursor-not-allowed disabled:opacity-50';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-cathex-accent text-cathex-bg hover:opacity-90',
-  secondary: 'bg-cathex-surface text-cathex-text hover:opacity-90 border border-cathex-muted/30',
+  primary: 'bg-buy text-ink hover:opacity-90',
+  secondary: 'border border-line text-fg hover:bg-panel',
+  ghost: 'text-muted hover:text-fg',
 };
 
 export function Button({ variant = 'primary', className = '', children, ...rest }: ButtonProps) {
   return (
-    <button className={`${base} ${variants[variant]} ${className}`.trim()} {...rest}>
+    <button className={cn(base, variants[variant], className)} {...rest}>
       {children}
     </button>
   );

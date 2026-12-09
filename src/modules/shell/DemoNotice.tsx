@@ -26,8 +26,8 @@ interface NotStartedNoticeProps {
 
 export function NotStartedNotice({ children }: NotStartedNoticeProps) {
   return (
-    <div className="rounded-lg border border-cathex-muted/30 bg-cathex-surface px-3 py-2 text-xs text-cathex-muted">
-      <span className="font-semibold text-cathex-text">Belum dimulai: </span>
+    <div className="rounded-lg border border-line bg-panel px-3 py-2 text-xs text-muted">
+      <span className="font-semibold text-fg">Belum dimulai: </span>
       {children}
     </div>
   );

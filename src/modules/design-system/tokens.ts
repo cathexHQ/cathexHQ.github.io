@@ -1,26 +1,30 @@
 /**
  * Design tokens for CATHEX V2.
  *
- * These map to the Tailwind `cathex.*` color scale in tailwind.config.ts.
- * Values there are still placeholders (see the TODO in that file) — this
- * module exists so every component reads color/spacing from ONE place
- * instead of hardcoding Tailwind classes ad hoc, per the project
- * directive's "reusable design tokens and components" requirement.
+ * These map to the Tailwind color scale in tailwind.config.ts, which in
+ * turn is copied verbatim from CATHEX V1's real theme (see that file's
+ * header comment) — not placeholders, and not to be changed without a
+ * reason to actually diverge from V1's look.
  */
 
 export const colors = {
-  background: 'bg-cathex-bg',
-  surface: 'bg-cathex-surface',
-  text: 'text-cathex-text',
-  muted: 'text-cathex-muted',
-  accent: 'text-cathex-accent',
-  accentBg: 'bg-cathex-accent',
+  background: 'bg-bg',
+  surface: 'bg-panel',
+  surfaceAlt: 'bg-panel-2',
+  border: 'border-line',
+  text: 'text-fg',
+  muted: 'text-muted',
+  faint: 'text-faint',
+  buy: 'text-buy',
+  sell: 'text-sell',
+  cyan: 'text-cyan',
 } as const;
 
 export const radius = {
-  sm: 'rounded-md',
-  md: 'rounded-lg',
-  lg: 'rounded-2xl',
+  sm: 'rounded-sm',
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  pill: 'rounded-full',
 } as const;
 
 export const spacing = {
